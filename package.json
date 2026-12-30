@@ -1,0 +1,144 @@
+{
+  "name": "m-tape",
+  "version": "1.0.0",
+  "description": "Minimalist macOS Hi-Fi Cassette Local Music Player",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev:renderer": "vite",
+    "dev:electron": "node -e \"console.log('Watching electron build...')\" && tsup --watch",
+    "build:electron": "tsup",
+    "build:renderer": "vite build",
+    "build:assoc": "swiftc -O electron/mtape-assoc.swift -o build/mtape-assoc",
+    "build": "npm run build:electron && npm run build:renderer",
+    "start": "npm run build && electron .",
+    "dev": "npm run build:electron && concurrently -k \"vite\" \"wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "package": "npm run build && electron-builder --mac --dir",
+    "package:dmg": "npm run build && electron-builder --mac dmg"
+  },
+  "dependencies": {
+    "iconv-lite": "^0.6.3",
+    "lucide-react": "^0.469.0",
+    "music-metadata": "^10.6.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "tailwindcss": "^4.0.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.mtape.player",
+    "productName": "m-tape",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/mtape-assoc",
+        "to": "mtape-assoc"
+      },
+      {
+        "from": "build/trayTemplate.png",
+        "to": "trayTemplate.png"
+      },
+      {
+        "from": "build/trayTemplate@2x.png",
+        "to": "trayTemplate@2x.png"
+      }
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "mp3"
+        ],
+        "name": "MP3 Audio",
+        "role": "Viewer",
+        "icon": "build/icon.icns"
+      },
+      {
+        "ext": [
+          "flac"
+        ],
+        "name": "FLAC Audio",
+        "role": "Viewer",
+        "icon": "build/icon.icns"
+      },
+      {
+        "ext": [
+          "wav"
+        ],
+        "name": "WAV Audio",
+        "role": "Viewer",
+        "icon": "build/icon.icns"
+      },
+      {
+        "ext": [
+          "m4a",
+          "aac"
+        ],
+        "name": "MPEG-4 Audio",
+        "role": "Viewer",
+        "icon": "build/icon.icns"
+      },
+      {
+        "ext": [
+          "ogg",
+          "opus"
+        ],
+        "name": "Ogg Audio",
+        "role": "Viewer",
+        "icon": "build/icon.icns"
+      },
+      {
+        "ext": [
+          "aiff",
+          "aif"
+        ],
+        "name": "AIFF Audio",
+        "role": "Viewer",
+        "icon": "build/icon.icns"
+      },
+      {
+        "ext": [
+          "wma",
+          "ape",
+          "wv",
+          "dsf",
+          "dff",
+          "tta",
+          "mka",
+          "webm"
+        ],
+        "name": "Audio File",
+        "role": "Viewer",
+        "icon": "build/icon.icns"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.music",
+      "icon": "build/icon.icns",
+      "target": [
+        "dir"
+      ],
+      "identity": null
+    }
+  }
+}
